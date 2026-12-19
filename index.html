@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Official website of Tanzania Scientists and Traditional Healers Organization.">
+  <title>Tanzania Scientists and Traditional Healers Organization</title>
+
+  <style>
+    :root {
+      --green: #176b48;
+      --deep: #103d2d;
+      --gold: #e5b84b;
+      --cream: #f7f6ef;
+      --ink: #1c2b25;
+      --muted: #5f6d65;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      line-height: 1.6;
+      background: var(--white);
+    }
+
+    a {
+      color: var(--green);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+
+    .icon {
+      width: 1.15em;
+      height: 1.15em;
+      display: inline-block;
+      vertical-align: -0.2em;
+      flex: 0 0 auto;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .icon-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-kicker .icon { margin-right: 5px; }
+    .card .symbol {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #e9f4ed;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+    }
+
+    .contact-panel h3 .icon {
+      color: var(--green);
+      width: 1.25em;
+      height: 1.25em;
+    }
+
+    .contact-panel p .icon {
+      color: var(--green);
+      margin-right: 5px;
+    }
+
+    .objectives-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .objectives-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .objectives-list li .icon {
+      color: var(--green);
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    footer .icon { color: var(--gold); }
+
+    .topbar {
+      background: var(--deep);
+      color: var(--white);
+      padding: 8px 5%;
+      font-size: 0.9rem;
+      text-align: right;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 22px;
+      padding: 18px 5%;
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      box-shadow: 0 2px 12px #0000000d;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo-image {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+      background: #ffffff;
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 3px;
+    }
+
+    .brand h1 {
+      font-size: 1rem;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--deep);
+      max-width: 330px;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .language-switch {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+      color: var(--deep);
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .language-switch select {
+      border: 1px solid #cbd8ce;
+      border-radius: 7px;
+      padding: 8px 10px;
+      color: var(--deep);
+      background: #fff;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .language-switch select:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: bold;
+      color: var(--deep);
+    }
+
+    nav a:hover {
+      color: var(--green);
+      text-decoration: underline;
+    }
+
+    .hero {
+      background:
+        linear-gradient(115deg, rgba(13, 61, 43, 0.96), rgba(23, 107, 72, 0.88)),
+        radial-gradient(circle at 85% 20%, #e5b84b55, transparent 32%);
+      color: var(--white);
+      padding: 82px 5% 76px;
+    }
+
+    .hero-inner,
+    .wrap {
+      max-width: 1120px;
+      margin: auto;
+    }
+
+    .eyebrow {
+      color: #f6d77d;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      font-size: 0.78rem;
+      font-weight: bold;
+    }
+
+    .hero h2 {
+      max-width: 780px;
+      font-size: clamp(2rem, 5vw, 3.7rem);
+      line-height: 1.08;
+      margin: 15px 0;
+    }
+
+    .hero p {
+      max-width: 700px;
+      color: #e9f2ed;
+      font-size: 1.08rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .primary {
+      background: var(--gold);
+      color: #17291f;
+    }
+
+    .secondary {
+      border: 1px solid #ffffff9c;
+      color: var(--white);
+    }
+
+    section {
+      padding: 62px 5%;
+      scroll-margin-top: 100px;
+    }
+
+    .section-kicker {
+      color: var(--green);
+      text-transform: uppercase;
+      font-weight: bold;
+      letter-spacing: 0.12em;
+      font-size: 0.78rem;
+    }
+
+    h2.section-title {
+      font-size: clamp(1.7rem, 3vw, 2.45rem);
+      line-height: 1.15;
+      margin: 8px 0 16px;
+      color: var(--deep);
+    }
+
+    .intro {
+      max-width: 800px;
+      color: var(--muted);
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .content-block,
+    .card {
+      border: 1px solid #e5eae5;
+      border-radius: 13px;
+      padding: 24px;
+      background: var(--white);
+      box-shadow: 0 8px 24px #153c2b08;
+    }
+
+    .content-block h3,
+    .card h3 {
+      margin-top: 0;
+      color: var(--deep);
+    }
+
+    .content-block li {
+      margin: 8px 0;
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .card .symbol {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #e9f4ed;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+    }
+
+    .card h3 {
+      margin: 14px 0 7px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .soft {
+      background: var(--cream);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .certificate {
+      background: var(--white);
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 12px 35px #00000012;
+      text-align: center;
+    }
+
+    .certificate img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    .certificate-placeholder {
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      border: 2px dashed #b8c8bd;
+      border-radius: 8px;
+      color: var(--muted);
+    }
+
+    .note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .contact-panel {
+      padding: 25px;
+      border-radius: 13px;
+      background: #f4f8f5;
+    }
+
+    .contact-panel p {
+      margin: 7px 0;
+    }
+
+    .social-link {
+      font-weight: bold;
+    }
+
+    footer {
+      background: #0d3023;
+      color: #dce9e1;
+      padding: 28px 5%;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 800px) {
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+        position: static;
+      }
+
+      nav {
+        justify-content: flex-start;
+        gap: 12px;
+      }
+
+      .cards,
+      .content-grid,
+      .two-col,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 58px;
+      }
+    }
+
+
+    /* ===== TSTH modern animations ===== */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .hero-inner > * {
+      animation: heroEnter 0.85s ease both;
+    }
+    .hero-inner .eyebrow { animation-delay: 0.08s; }
+    .hero-inner h2 { animation-delay: 0.2s; }
+    .hero-inner p { animation-delay: 0.32s; }
+    .hero-inner .actions { animation-delay: 0.44s; }
+
+    @keyframes heroEnter {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card,
+    .content-block,
+    .contact-panel,
+    .certificate {
+      transition: transform 0.28s ease, box-shadow 0.28s ease,
+                  border-color 0.28s ease;
+    }
+    .card:hover,
+    .content-block:hover,
+    .contact-panel:hover,
+    .certificate:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 30px #153c2b16;
+      border-color: #cbdccf;
+    }
+
+    nav a,
+    .btn,
+    .social-link {
+      transition: color 0.25s ease, background-color 0.25s ease,
+                  transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    nav a:hover { transform: translateY(-2px); }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px #00000020;
+    }
+    .card .symbol {
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+    .card:hover .symbol {
+      transform: rotate(-7deg) scale(1.08);
+      background: #dceee2;
+    }
+
+    #backToTop {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 20;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 5px 18px #00000025;
+      font-size: 1.25rem;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, transform 0.25s ease,
+                  visibility 0.25s ease, background-color 0.25s ease;
+    }
+    #backToTop.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    #backToTop:hover { background: var(--deep); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Inline SVG icons: all icons work offline and do not need an external library. -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true"
+       style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v6h5M9 13h7m-7 4h7"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3h10v18H7z"/><path d="M10 6h4m-3 12h2"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C10 4 4 8 4 15a5 5 0 0 0 5 5c7 0 11-6 11-16Z"/><path d="M4 20c3-5 7-8 12-11"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1z"/><path d="M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1h-4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18m-7 0h14M5 7h14M7 7l-4 7h8L7 7Zm10 0-4 7h8l-4-7Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8h4V4h-4a5 5 0 0 0-5 5v3H6v4h3v5h4v-5h4l1-4h-5V9a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+  </svg>
+
+  <div class="topbar">
+    Tanzania Scientists and Traditional Healers Organization
+  </div>
+
+  <header>
+    <div class="brand">
+      <img class="logo-image" src="tsth-logo.webp" alt="TSTH logo showing the map of Tanzania and the organization emblem">
+      <h1>Tanzania Scientists and Traditional Healers Organization</h1>
+    </div>
+
+    <nav aria-label="Main navigation">
+      <a href="#about"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>About</a>
+      <a href="#work"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>Our Work</a>
+      <a href="#registration"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Registration</a>
+      <a href="#contact"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Contact</a>
+    </nav>
+
+    <div class="language-switch">
+      <label for="languageSelect">Language / Lugha</label>
+      <select id="languageSelect" aria-label="Select website language">
+        <option value="en">English</option>
+        <option value="sw">Kiswahili</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">Knowledge · Community · Wellbeing</div>
+        <h2>Bridging Traditional African Medicine and Modern Medicine.</h2>
+        <p>
+          Safe, affordable and culturally appropriate healthcare services for all
+          through collaboration, research and respect for indigenous knowledge.
+        </p>
+
+        <div class="actions">
+          <a class="btn primary" href="#about"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Learn About Us</a>
+          <a class="btn secondary" href="#contact"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Contact the Organization</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-kicker"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Who we are</div>
+        <h2 class="section-title">About the Organization</h2>
+
+        <p class="intro">
+          We support research on traditional African medicine and the establishment
+          of scientific facts. We preserve, document and protect indigenous
+          Tanzanian medical knowledge, particularly traditional knowledge
+          concerning medicinal plants and their therapeutic uses.
+        </p>
+
+        <p class="intro">
+          We support the establishment of a forum for scientists and traditional
+          healers. We also establish and strengthen cooperation between traditional
+          healers, scientists, researchers and conventional healthcare providers,
+          with particular emphasis on scientific evaluation, safety, effectiveness
+          and quality assurance.
+        </p>
+
+        <div class="content-grid">
+          <div class="content-block">
+            <h3 class="icon-label"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Our Vision</h3>
+            <p class="intro">
+              Healthy Tanzanians where citizens enjoy healthy lives through
+              sustainable, respectable and affordable healthcare services.
+            </p>
+          </div>
+
+          <div class="content-block">
+            <h3 class="icon-label"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Our Mission</h3>
+            <p class="intro">
+              To provide a platform for dialogue and catalyze a critical mass of
+              organized scientists and traditional healers to engage in a
+              need-driven, people-centred national integration and cooperation
+              process among scientists and traditional healers for sustainable
+              healthcare service delivery systems for a larger population.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="soft">
+      <div class="wrap">
+        <div class="section-kicker"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>What we do</div>
+        <h2 class="section-title">Our Focus Areas</h2>
+
+        <div class="cards">
+          <article class="card">
+            <div class="symbol" aria-hidden="true">✦</div>
+            <h3>Preservation</h3>
+            <p>Preservation and documentation of African indigenous medical knowledge.</p>
+          </article>
+
+          <article class="card">
+            <div class="symbol" aria-hidden="true">◎</div>
+            <h3>Research &amp; Evidence</h3>
+            <p>Promote research on traditional medicine and share scientific information.</p>
+          </article>
+
+          <article class="card">
+            <div class="symbol" aria-hidden="true">♡</div>
+            <h3>Collaboration</h3>
+            <p>Bridge traditional African medicine and conventional modern medicine.</p>
+          </article>
+
+          <article class="card">
+            <div class="symbol" aria-hidden="true">⚖</div>
+            <h3>Rights &amp; Policy</h3>
+            <p>Advocate for policies regarding traditional medicine and its role in healthcare.</p>
+          </article>
+
+          <article class="card">
+            <div class="symbol" aria-hidden="true">＋</div>
+            <h3>Safe Practice</h3>
+            <p>Empower traditional healers through training, mentorship, education, research and regulatory compliance.</p>
+          </article>
+
+          <article class="card">
+            <div class="symbol" aria-hidden="true">↔</div>
+            <h3>Knowledge Exchange</h3>
+            <p>Promote the rights of traditional knowledge holders and encourage knowledge exchange.</p>
+          </article>
+        </div>
+
+        <div class="content-block" style="margin-top: 28px;">
+          <h3 class="icon-label"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Our Objectives and Goals</h3>
+          <ul class="objectives-list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+              Advance the right to health for all by promoting collaboration between
+              scientists and traditional healers, and documenting and disseminating
+              scientific facts regarding traditional medicines.
+            </li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+              Empower traditional healers through training, mentorship and education
+              on safe practices, research and regulatory compliance.
+            </li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+              Promote research, consultation and knowledge exchange on traditional
+              medicine through partnerships with research institutions.
+            </li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+              Promote the recognition and intellectual property rights of
+              traditional knowledge holders.
+            </li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+              Promote policy advocacy for the development, review and implementation
+              of policies, laws and guidelines governing traditional medicine in Tanzania.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="registration">
+      <div class="wrap two-col">
+        <div>
+          <div class="section-kicker"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Official documents</div>
+          <h2 class="section-title">Registration Certificate</h2>
+          <p class="intro">
+            The organization's registration details are provided below.
+          </p>
+          <p><strong>Organization:</strong> Tanzania Scientists and Traditional Healers Organization</p>
+          <p><strong>Registration number shown:</strong> OONGO/R/10510</p>
+          <p><strong>Address shown:</strong> P. O. Box 1351, Mwanza</p>
+          <p class="note">
+            Please ensure these details match the organization's official documents.
+          </p>
+        </div>
+
+        
+      </div>
+    </section>
+
+    <section id="contact" class="soft">
+      <div class="wrap">
+        <div class="section-kicker"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Get in touch</div>
+        <h2 class="section-title">Contact the Organization</h2>
+
+        <div class="contact-grid">
+          <div class="contact-panel">
+            <h3 class="icon-label"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Office Information</h3>
+            <p><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg><strong>Postal address:</strong> P. O. Box 1351, Mwanza, Tanzania</p>
+            <p>
+              <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><strong>Telephone:</strong>
+              <a href="tel:+255767540258">+255 767 540 258</a>
+            </p>
+            <p>
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><strong>Email:</strong>
+              <a href="mailto:tanzaniahealersorganization@gmail.com">
+                tanzaniahealersorganization@gmail.com
+              </a>
+            </p>
+            <p><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg><strong>Office location:</strong> Usagara, Misungwi, Mwanza</p>
+          </div>
+
+          <div class="contact-panel">
+            <h3 class="icon-label"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Social Networks</h3>
+            <p>
+              <svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg><strong>Facebook:</strong>
+              <a
+                class="social-link"
+                href="https://www.facebook.com/profile.php?id=61596351105984"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit our Facebook Page
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <button id="backToTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+  <footer>
+    <div class="wrap">
+      <p>
+        <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> &copy; <span id="year"></span>
+        Tanzania Scientists and Traditional Healers Organization
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Reveal page sections and content as they enter the viewport.
+    (function () {
+      const reduceMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const revealTargets = document.querySelectorAll(
+        "main section, .content-block, .card, .contact-panel, .certificate"
+      );
+
+      revealTargets.forEach((element, index) => {
+        element.classList.add("reveal");
+        if (element.classList.contains("card")) {
+          element.style.transitionDelay = (index % 3) * 90 + "ms";
+        }
+      });
+
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        revealTargets.forEach(element => element.classList.add("is-visible"));
+      } else {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            // On entering the screen, show the element.
+            // On leaving the screen, hide it so it can animate again
+            // when the visitor scrolls back up or down.
+            entry.target.classList.toggle("is-visible", entry.isIntersecting);
+          });
+        }, {
+          threshold: 0.15,
+          rootMargin: "0px 0px -40px 0px"
+        });
+
+        revealTargets.forEach(element => observer.observe(element));
+      }
+
+      // Back-to-top button
+      const backToTop = document.getElementById("backToTop");
+      if (backToTop) {
+        window.addEventListener("scroll", () => {
+          backToTop.classList.toggle("show", window.scrollY > 450);
+        }, { passive: true });
+
+        backToTop.addEventListener("click", () => {
+          window.scrollTo({
+            top: 0,
+            behavior: reduceMotion ? "auto" : "smooth"
+          });
+        });
+      }
+    })();
+
+
+    // English / Kiswahili language switcher.
+    (function () {
+      const translations = {
+        "About": "Kuhusu Sisi",
+        "Our Work": "Shughuli Zetu",
+        "Registration": "Usajili",
+        "Contact": "Mawasiliano",
+        "Knowledge · Community · Wellbeing": "Maarifa · Jamii · Ustawi",
+        "Bridging Traditional African Medicine and Modern Medicine.": "Kuunganisha Tiba Asilia za Kiafrika na Tiba za Kisasa.",
+        "Safe, affordable and culturally appropriate healthcare services for all through collaboration, research and respect for indigenous knowledge.": "Huduma za afya zilizo salama, nafuu na zinazozingatia utamaduni kwa wote kupitia ushirikiano, utafiti na kuheshimu maarifa ya asili.",
+        "Learn About Us": "Tufahamu Zaidi",
+        "Contact the Organization": "Wasiliana na Taasisi",
+        "Who we are": "Sisi ni Nani",
+        "About the Organization": "Kuhusu Taasisi",
+        "We support research on traditional African medicine and the establishment of scientific facts. We preserve, document and protect indigenous Tanzanian medical knowledge, particularly traditional knowledge concerning medicinal plants and their therapeutic uses.": "Tunaunga mkono tafiti kuhusu tiba asilia za Kiafrika na uthibitishaji wa kisayansi. Tunahifadhi, tunaandika na kulinda maarifa ya tiba asilia ya Tanzania, hasa maarifa kuhusu mimea ya dawa na matumizi yake katika tiba.",
+        "We support the establishment of a forum for scientists and traditional healers. We also establish and strengthen cooperation between traditional healers, scientists, researchers and conventional healthcare providers, with particular emphasis on scientific evaluation, safety, effectiveness and quality assurance.": "Tunaunga mkono kuanzishwa kwa jukwaa la wanasayansi na waganga wa tiba asilia. Pia tunaweka na kuimarisha ushirikiano kati ya waganga wa tiba asilia, wanasayansi, watafiti na watoa huduma za afya za kisasa, tukisisitiza tathmini ya kisayansi, usalama, ufanisi na uhakikisho wa ubora.",
+        "Our Vision": "Dira Yetu",
+        "Healthy Tanzanians where citizens enjoy healthy lives through sustainable, respectable and affordable healthcare services.": "Watanzania wenye afya bora wanaofurahia maisha yenye afya kupitia huduma za afya endelevu, zinazoheshimika na zinazopatikana kwa gharama nafuu.",
+        "Our Mission": "Dhamira Yetu",
+        "To provide a platform for dialogue and catalyze a critical mass of organized scientists and traditional healers to engage in a need-driven, people-centred national integration and cooperation process among scientists and traditional healers for sustainable healthcare service delivery systems for a larger population.": "Kutoa jukwaa la mazungumzo na kuhamasisha kundi imara la wanasayansi na waganga wa tiba asilia waliojipanga kushiriki katika mchakato wa kitaifa wa kuunganisha na kuimarisha ushirikiano unaozingatia mahitaji ya wananchi, kwa ajili ya mifumo endelevu ya utoaji wa huduma za afya kwa watu wengi.",
+        "What we do": "Tunachofanya",
+        "Our Focus Areas": "Maeneo Yetu ya Kipaumbele",
+        "Preservation": "Uhifadhi",
+        "Preservation and documentation of African indigenous medical knowledge.": "Kuhifadhi na kuandika maarifa ya tiba asilia ya Kiafrika.",
+        "Research & Evidence": "Utafiti na Ushahidi",
+        "Promote research on traditional medicine and share scientific information.": "Kukuza tafiti kuhusu tiba asilia na kusambaza taarifa za kisayansi.",
+        "Collaboration": "Ushirikiano",
+        "Bridge traditional African medicine and conventional modern medicine.": "Kuunganisha tiba asilia za Kiafrika na tiba za kisasa.",
+        "Rights & Policy": "Haki na Sera",
+        "Advocate for policies regarding traditional medicine and its role in healthcare.": "Kutetea sera zinazohusu tiba asilia na nafasi yake katika huduma za afya.",
+        "Safe Practice": "Matumizi Salama",
+        "Empower traditional healers through training, mentorship, education, research and regulatory compliance.": "Kuwawezesha waganga wa tiba asilia kupitia mafunzo, ushauri elekezi, elimu, utafiti na kuzingatia kanuni husika.",
+        "Knowledge Exchange": "Kubadilishana Maarifa",
+        "Promote the rights of traditional knowledge holders and encourage knowledge exchange.": "Kukuza haki za wamiliki wa maarifa ya asili na kuhamasisha kubadilishana maarifa.",
+        "Our Objectives and Goals": "Malengo na Madhumuni Yetu",
+        "Advance the right to health for all by promoting collaboration between scientists and traditional healers, and documenting and disseminating scientific facts regarding traditional medicines.": "Kuendeleza haki ya afya kwa wote kwa kukuza ushirikiano kati ya wanasayansi na waganga wa tiba asilia, pamoja na kuandika na kusambaza ukweli wa kisayansi kuhusu dawa za asili.",
+        "Empower traditional healers through training, mentorship and education on safe practices, research and regulatory compliance.": "Kuwawezesha waganga wa tiba asilia kupitia mafunzo, ushauri elekezi na elimu kuhusu matumizi salama, utafiti na uzingatiaji wa kanuni.",
+        "Promote research, consultation and knowledge exchange on traditional medicine through partnerships with research institutions.": "Kukuza utafiti, mashauriano na ubadilishanaji wa maarifa kuhusu tiba asilia kupitia ushirikiano na taasisi za utafiti.",
+        "Promote the recognition and intellectual property rights of traditional knowledge holders.": "Kukuza utambuzi na haki miliki za wamiliki wa maarifa ya asili.",
+        "Promote policy advocacy for the development, review and implementation of policies, laws and guidelines governing traditional medicine in Tanzania.": "Kutetea uandaaji, mapitio na utekelezaji wa sera, sheria na miongozo inayosimamia tiba asilia nchini Tanzania.",
+        "Official documents": "Nyaraka Rasmi",
+        "Registration Certificate": "Cheti cha Usajili",
+        "The organization's registration details are provided below.": "Taarifa za usajili wa taasisi zimeonyeshwa hapa chini.",
+        "Organization:": "Taasisi:",
+        "Registration number shown:": "Namba ya usajili:",
+        "Address shown:": "Anuani:",
+        "Please ensure these details match the organization's official documents.": "Tafadhali hakikisha taarifa hizi zinafanana na nyaraka rasmi za taasisi.",
+        "Get in touch": "Wasiliana Nasi",
+        "Office Information": "Taarifa za Ofisi",
+        "Postal address:": "Anuani ya posta:",
+        "Telephone:": "Simu:",
+        "Email:": "Barua pepe:",
+        "Office location:": "Mahali ilipo ofisi:",
+        "Social Networks": "Mitandao ya Kijamii",
+        "Facebook:": "Facebook:",
+        "Visit our Facebook Page": "Tembelea Ukurasa Wetu wa Facebook",
+        "Back to top": "Rudi Juu"
+      };
+
+      const reverseTranslations = Object.fromEntries(
+        Object.entries(translations).map(([english, swahili]) => [swahili, english])
+      );
+
+      function setLanguage(language) {
+        const dictionary = language === "sw" ? translations : reverseTranslations;
+        const walker = document.createTreeWalker(
+          document.body,
+          NodeFilter.SHOW_TEXT,
+          {
+            acceptNode(node) {
+              const parent = node.parentElement;
+              if (!parent || ["SCRIPT", "STYLE", "OPTION"].includes(parent.tagName)) {
+                return NodeFilter.FILTER_REJECT;
+              }
+              return NodeFilter.FILTER_ACCEPT;
+            }
+          }
+        );
+
+        let node;
+        while ((node = walker.nextNode())) {
+          const original = node.nodeValue;
+          const trimmed = original.trim().replace(/\s+/g, " ");
+          if (!trimmed || !dictionary[trimmed]) continue;
+
+          const leading = original.match(/^\s*/)?.[0] || "";
+          const trailing = original.match(/\s*$/)?.[0] || "";
+          node.nodeValue = leading + dictionary[trimmed] + trailing;
+        }
+
+        document.documentElement.lang = language;
+        const selector = document.getElementById("languageSelect");
+        if (selector) selector.value = language;
+
+        const backToTop = document.getElementById("backToTop");
+        if (backToTop) {
+          const label = language === "sw" ? "Rudi Juu" : "Back to top";
+          backToTop.setAttribute("aria-label", label);
+          backToTop.setAttribute("title", label);
+        }
+      }
+
+      const selector = document.getElementById("languageSelect");
+      if (selector) {
+        selector.addEventListener("change", event => setLanguage(event.target.value));
+      }
+    })();
+
+  </script>
+</body>
+</html>
